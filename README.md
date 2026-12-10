@@ -101,4 +101,4 @@ The owner is not a developer. He described what he wanted to an AI planner (Clau
 
 ## Reuse
 
-This repository has no open-source licence yet, and the lecture material under `content/` belongs to its author. Ask the owner before reusing the code or the content.
+The **code** is under the [MIT License](LICENSE): you may use, change and share it freely, keeping the copyright notice. The **course material** is not: everything under `content/`, the glossary in `public/glossary.json` and the screenshots in `docs/images/` belong to their authors, with all rights reserved. Ask the owner before reusing any of it.

@@ -2,7 +2,7 @@
 
 The app does not know anything about فقه النفس. It draws whatever is under `content/maps/`. To put another course on a map you write Markdown files; you do not need to change the code.
 
-Before reusing the code, read the «Reuse» note in the [README](../README.md): there is no open-source licence yet, so ask the owner first.
+The code is under the MIT License, so you may reuse it freely; the course material under `content/` is not. Read the «Reuse» note in the [README](../README.md), and replace the content with your own course.
 
 ## 1. Get it running
 

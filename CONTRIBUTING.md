@@ -7,7 +7,7 @@ Thank you for looking at this project. Read [docs/ARCHITECTURE.md](docs/ARCHITEC
 This repository is a copy of the site's code and content, published so it can be read and studied. The site itself is developed in a private repository, and this copy is refreshed from it from time to time. Only the owner changes it, so **pull requests here are not merged**.
 
 - **A mistake in a lecture page?** Use the «اقتراح» button on [the site](https://fiqhnafs.com); it reaches the owner directly.
-- **Want to build on it?** Read the «Reuse» note in the [README](README.md) first: there is no open-source licence yet, so ask the owner. [docs/BUILD-YOUR-OWN.md](docs/BUILD-YOUR-OWN.md) shows how to put another course on a map.
+- **Want to build on it?** The code is under the [MIT License](LICENSE); the course material is not (see the «Reuse» note in the [README](README.md)). [docs/BUILD-YOUR-OWN.md](docs/BUILD-YOUR-OWN.md) shows how to put another course on a map.
 
 ## Checking your own copy
 
