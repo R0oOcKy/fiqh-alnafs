@@ -144,6 +144,8 @@ There are no accounts. Private notes, which lectures are finished, where a video
 
 ## Branches
 
+In the private repository where the site is developed (this public copy has only `main`):
+
 - `main` — the live site. Every push deploys.
 - `dev` — where changes are staged and looked at before they go to `main`.
 - Feature branches (`phase-8-garden`, …) are merged into `dev` by the owner.

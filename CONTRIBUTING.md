@@ -2,33 +2,29 @@
 
 Thank you for looking at this project. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first; it is short and it will save you time.
 
-## The one rule that matters
+## This is a public copy
 
-**`main` is the live site.** Every push to `main` is published to visitors within minutes. Do not push to `main` or `dev`. The owner merges.
+This repository is a copy of the site's code and content, published so it can be read and studied. The site itself is developed in a private repository, and this copy is refreshed from it from time to time. Only the owner changes it, so **pull requests here are not merged**.
 
-## How to propose a change
+- **A mistake in a lecture page?** Use the «اقتراح» button on [the site](https://fiqhnafs.com); it reaches the owner directly.
+- **Want to build on it?** Read the «Reuse» note in the [README](README.md) first: there is no open-source licence yet, so ask the owner. [docs/BUILD-YOUR-OWN.md](docs/BUILD-YOUR-OWN.md) shows how to put another course on a map.
 
-1. Create your own branch from `dev` (or fork the repository):
-   ```bash
-   git checkout dev && git pull
-   git checkout -b your-name/short-description
-   ```
-2. Make the change. Keep it small and about one thing.
-3. Check it:
-   ```bash
-   npm test
-   npm run typecheck
-   npm run build
-   ```
-   For anything visible, run `npm run dev` and look at it, at a computer width and a phone width.
-4. Push your branch and open a pull request **into `dev`**. Say what you changed, why, and how you checked it. Add a screenshot for visual changes.
-5. The owner reviews and merges. He stages changes on `dev`, looks at them, and then moves `dev` to `main`.
+## Checking your own copy
 
-## What not to touch
+If you run or change the code in your own copy, these are the checks the project uses:
 
-- **`content/`** is the course material: the owner's and the lecturer's. Do not edit it in a code change. If you find a mistake in a lecture page, say so in an issue or through the site's «اقتراح» form.
+```bash
+npm test
+npm run typecheck
+npm run build
+```
+
+For anything visible, run `npm run dev` and look at it, at a computer width and a phone width.
+
+## What to leave alone
+
+- **`content/`** is the course material: the owner's and the lecturer's. It is not part of the code. If you find a mistake in a lecture page, say so through the site's «اقتراح» form.
 - **Secrets.** Never commit `.env.local` or any key. `.env.example` lists names only.
-- **History.** No force-pushes, no rebasing shared branches.
 
 ## Rules of the codebase
 
@@ -46,4 +42,4 @@ Thank you for looking at this project. Read [docs/ARCHITECTURE.md](docs/ARCHITEC
 
 - Run the site, open the Editor, add a page, and watch which file changes on disk.
 - Read `src/layout/line.ts` with `tests/line.test.ts` beside it: the smallest of the three drawings.
-- Read one phase report in `reports/` and find the code it describes.
+- Read one phase of the plan in `SPEC.md` (§11) and find the code it describes.

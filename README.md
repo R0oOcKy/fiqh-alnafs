@@ -4,17 +4,19 @@ A website that turns a long lecture course into a map you can walk through. Each
 
 Live site: **https://fiqhnafs.com**
 
+> **This is a public copy.** The site is developed in a private repository; this copy of its code and content is refreshed from time to time and is not edited here, so pull requests are not merged. To report a mistake in a page, use the «اقتراح» button on the site.
+
 It holds three courses by Dr. عبد الرحمن ذاكر الهاشمي, each with its own drawing:
 
 | Course | Lectures | Drawn as |
 |---|---|---|
-| فقه النفس | 186, and one is added most weeks | a double helix, read top to bottom |
-| ألف باء الزواج | 81 | a road, read right to left, ending at a house |
-| ألف باء التربية | 132 | a garden path through twelve beds |
+| فقه النفس | 187, and one is added most weeks | a double helix, read top to bottom |
+| ألف باء الزواج | 82 | a road, read right to left, ending at a house |
+| ألف باء التربية | 133 | a garden path through twelve beds |
 
-![The فقه النفس map: a chalk double helix whose rungs are the topics](reports/phase-7-helix.png)
+![The فقه النفس map: a chalk double helix whose rungs are the topics](docs/images/map-helix.png)
 
-![A lecture page: the video, then the references mentioned in it](reports/phase-7-lecture.png)
+![A lecture page: the video, then the references mentioned in it](docs/images/lecture-page.png)
 
 ## How it runs, in one picture
 
@@ -81,9 +83,8 @@ Nothing else is required. Without the optional settings in `.env.local` (see [.e
 | `scripts/` | The build wrapper, the service-worker precache list, the playlist sync, icon generation. |
 | `tests/` | Vitest tests for the layouts, the loader, the sync, the Editor's writes and more. They run against the real content. |
 | `SPEC.md` | The full specification the site was built from. |
-| `reports/` | A report with screenshots for each build phase: what was built, what deviates from the spec, known bugs. |
-| `references/` | Working notes for the per-lecture reference lists. |
-| `docs/` | Guides: architecture, the owner's guide, building your own map. |
+| `reports/auto-sync.md` | How the weekly playlist sync places new lectures. (The other build reports are kept in the private repository.) |
+| `docs/` | Guides: architecture, the owner's guide, building your own map; `docs/images/` holds the screenshots above. |
 | `CLAUDE.md` | Instructions for the AI coding agent that wrote the code (see below). |
 
 ## Read next
@@ -96,7 +97,7 @@ Nothing else is required. Without the optional settings in `.env.local` (see [.e
 
 ## How it was built
 
-The owner is not a developer. He described what he wanted to an AI planner (Claude, in chat), which wrote [SPEC.md](SPEC.md); an AI coding agent (Claude Code) then built the site phase by phase following [CLAUDE.md](CLAUDE.md), and wrote a report after each phase in [reports/](reports/). If you are studying how a specification becomes software, read them in that order: the spec, one phase report, then the code that phase added.
+The owner is not a developer. He described what he wanted to an AI planner (Claude, in chat), which wrote [SPEC.md](SPEC.md); an AI coding agent (Claude Code) then built the site phase by phase following [CLAUDE.md](CLAUDE.md). Both files are here as they were used, so they mention phase reports in `reports/`; those reports stay in the private repository. If you are studying how a specification becomes software, read the spec's phase plan (§11), then the code each phase added.
 
 ## Reuse
 

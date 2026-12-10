@@ -2,7 +2,7 @@
 
 Canvas: **Curriculum Mind Map** (claude.ai Design artifact)
 https://claude.ai/artifact/9XR4Qw4GzmWTJU1vvNDtcp
-(Private to the owner. Claude Code: ask the owner for screenshots of screens 8, 9, 10 if you cannot open it; `reports/` may already contain them.)
+(Private to the owner. Claude Code: ask the owner for screenshots of screens 8, 9, 10 if you cannot open it.)
 
 | Screen | Shows | Use it for |
 |---|---|---|

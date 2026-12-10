@@ -60,7 +60,7 @@ What you type and have not saved is kept as a draft in this browser, marked «م
 
 **Sorting the terms (which stay, which go).** At the top of each term's form, **يبقى في المسرد أم يُحذف؟** has three buttons, **يبقى**, **يُحذف** and **لست متأكدًا** (press the lit one again to clear it), and a box **ملاحظة لـ Claude** for anything else: merge it with another term, the definition is off, a شاهد is out of place. Both save themselves, into `reports/glossary-review.json`, which is never part of the site and is not sent by **نشر**. Nothing is removed from the glossary until you ask Claude to act on that file. In the list, **لم يُقرَّر** shows the terms not sorted yet (and **التالي** then walks through them one by one), **للحذف**, **غير متأكد** and **عليها ملاحظة** show the others, and each row carries its mark.
 
-**The شواهد are not on the public site (your decision, 2026-12-03).** Visitors see each term's definition, «الفرق عن الاستعمال الشائع», other names, linked terms and topics, but no شواهد. Nothing is deleted: in the Editor on your laptop you still see and edit them, and they stay in the glossary's file. When the site is built for visitors, the شواهد are left out of the copy that is published. To publish them later, tell Claude; it is one switch (`PUBLISH_EXAMPLES` in `scripts/glossary-public.mjs`).
+**The شواهد are not on the public site (your decision, 2026-12-03).** Visitors see each term's definition, «الفرق عن الاستعمال الشائع», other names, linked terms and topics, but no شواهد. Nothing is deleted: in the Editor on your laptop you still see and edit them, and they stay in the glossary's file. (This public copy is the exception: its `public/glossary.json` is the visitors' version, without the شواهد, which are kept only in the private repository.) When the site is built for visitors, the شواهد are left out of the copy that is published. To publish them later, tell Claude; it is one switch (`PUBLISH_EXAMPLES` in `scripts/glossary-public.mjs`).
 
 **A term can be held back from the public site.** It stays in the glossary's file and in the Editor on your laptop, where you can keep fixing it, but visitors do not get it: not in the list, not in search, not as a linked term. Held back now: none («الإعاقة الروحية» was held back on 2026-12-03 and put back on 2026-12-04). To hold back another term, or to put one back, tell Claude; it is one list (`HELD_BACK` in `scripts/glossary-public.mjs`).
 
@@ -113,13 +113,14 @@ npm run add-lecture -- --video <id> --title "<raw title>" --parent <topicId>
 Do them in playlist order: each one must be the next number. The next Friday run then adds the rest. Running `npm run sync-playlist` on your laptop needs `yt-dlp` (`pip install yt-dlp`); add `-- --dry-run` to see what it would do without writing anything.
 
 ## Status
-- [x] Phase 1 — map + pages (`../reports/phase-1.md`)
-- [x] Phase 2 — tags, connections, PDFs, visitor notes (`../reports/phase-2.md`)
-- [x] Phase 3 — editor, publish, deploy (`../reports/phase-3.md`)
-- [x] Phase 4 — helix layout, review 1 fixes (`../reports/phase-4.md`)
+(The report for each phase is kept in the private repository; the weekly sync's is in `reports/auto-sync.md`.)
+- [x] Phase 1 — map + pages
+- [x] Phase 2 — tags, connections, PDFs, visitor notes
+- [x] Phase 3 — editor, publish, deploy
+- [x] Phase 4 — helix layout, review 1 fixes
 - [x] Auto-sync — weekly playlist update (`../reports/auto-sync.md`)
-- [x] Phase 5 — polish: helix rhythm, columns, arcs, motion (`../reports/phase-5.md`)
-- [x] Phase 6 — installable app, offline (`../reports/phase-6.md`)
-- [x] Feedback form → Notion (`../reports/feedback.md`)
-- [x] Phase 7 — second map «ألف باء الزواج» on a road (`../reports/phase-7.md`)
-- [x] Phase 8 — third map «ألف باء التربية» on a garden path (`../reports/phase-8.md`)
+- [x] Phase 5 — polish: helix rhythm, columns, arcs, motion
+- [x] Phase 6 — installable app, offline
+- [x] Feedback form → Notion
+- [x] Phase 7 — second map «ألف باء الزواج» on a road
+- [x] Phase 8 — third map «ألف باء التربية» on a garden path

@@ -7,8 +7,8 @@ Before reusing the code, read the «Reuse» note in the [README](../README.md): 
 ## 1. Get it running
 
 ```bash
-git clone <your copy of this repository>
-cd Fiqhnafs
+git clone https://github.com/R0oOcKy/fiqh-alnafs.git
+cd fiqh-alnafs
 npm install
 npm run dev
 ```
