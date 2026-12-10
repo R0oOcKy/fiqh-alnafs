@@ -1,0 +1,24 @@
+{
+  "id": "alif-ba-zawaj",
+  "title": "ألف باء الزواج",
+  "subtitle": "خريطة مجالس ألف باء الزواج مع د. عبد الرحمن ذاكر الهاشمي",
+  "language": "ar",
+  "direction": "rtl",
+  "playlist": "https://www.youtube.com/playlist?list=PLvGpI5t1gJ8QBXD00hjpdYbH8ozN0ntE2",
+  "sections": [
+    {
+      "id": "Z",
+      "title": "ألف باء الزواج",
+      "color": "#D9B55C",
+      "order": 1
+    }
+  ],
+  "settings": {
+    "showConnectionsByDefault": false,
+    "lecturesVisibleAtZoom": 1.6
+  },
+  "layout": {
+    "mode": "line",
+    "overrides": {}
+  }
+}

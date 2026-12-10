@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env
+.env*.local
+.DS_Store
+.obsidian/
+content/inbox/*
+!content/inbox/README.md
+
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# PDFs copied from content/ for the browser (scripts/sync-pdfs.mjs)
+public/content/
+.editor-api/

@@ -1,0 +1,43 @@
+{
+  "id": "fiqh-nafs",
+  "title": "فقه النفس",
+  "subtitle": "خريطة مجالس فقه النفس مع د. عبد الرحمن ذاكر الهاشمي",
+  "language": "ar",
+  "direction": "rtl",
+  "playlist": "https://www.youtube.com/playlist?list=PLvGpI5t1gJ8RPD1JEMzntUvjyALlqaJo8",
+  "sections": [
+    {
+      "id": "M",
+      "title": "المدخل",
+      "color": "#A89DD8",
+      "order": 1,
+      "shape": "cloud"
+    },
+    {
+      "id": "Q",
+      "title": "إقرأ",
+      "color": "#5FA6BC",
+      "order": 2
+    },
+    {
+      "id": "N",
+      "title": "ونفس",
+      "color": "#5BBBA9",
+      "order": 3
+    },
+    {
+      "id": "T",
+      "title": "لتعارفوا",
+      "color": "#D9B55C",
+      "order": 4
+    }
+  ],
+  "settings": {
+    "showConnectionsByDefault": false,
+    "lecturesVisibleAtZoom": 1.6
+  },
+  "layout": {
+    "mode": "helix",
+    "overrides": {}
+  }
+}

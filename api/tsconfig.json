@@ -1,0 +1,8 @@
+{
+  "//": "Vercel compiles api/*.ts (and what they import) with the tsconfig nearest to the function. The site's own tsconfig keeps ES modules for Next.js; the package is not \"type\": \"module\", so the function is compiled to CommonJS instead.",
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node"
+  }
+}

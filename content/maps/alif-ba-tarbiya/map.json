@@ -1,0 +1,94 @@
+{
+  "id": "alif-ba-tarbiya",
+  "title": "ألف باء التربية",
+  "subtitle": "خريطة مجالس ألف باء التربية مع د. عبد الرحمن ذاكر الهاشمي",
+  "language": "ar",
+  "direction": "rtl",
+  "playlist": "https://www.youtube.com/playlist?list=PLvGpI5t1gJ8T0gukbGHh9mzAdkxR0-IaN",
+  "playlists": [
+    "https://www.youtube.com/playlist?list=PLvGpI5t1gJ8T0gukbGHh9mzAdkxR0-IaN",
+    "https://www.youtube.com/playlist?list=PLvGpI5t1gJ8SmdbdDvjWqWH4YvyrrzGwh"
+  ],
+  "sections": [
+    {
+      "id": "A01",
+      "title": "مقدمات",
+      "color": "#C3A5F9",
+      "order": 1
+    },
+    {
+      "id": "A02",
+      "title": "جهالات ومخادعات ومغالطات",
+      "color": "#7C9AEF",
+      "order": 2
+    },
+    {
+      "id": "A03",
+      "title": "البيت والمُدخَلات",
+      "color": "#76CCFE",
+      "order": 3
+    },
+    {
+      "id": "A04",
+      "title": "خطة اليوم والليلة",
+      "color": "#39BCC3",
+      "order": 4
+    },
+    {
+      "id": "A05",
+      "title": "حوار مع جيل الألفية",
+      "color": "#73E0B4",
+      "order": 5
+    },
+    {
+      "id": "A06",
+      "title": "الأكاديميا والتعليم",
+      "color": "#89C470",
+      "order": 6
+    },
+    {
+      "id": "A07",
+      "title": "الانسحاب التربوي والثواب والعقاب",
+      "color": "#E2D86D",
+      "order": 7
+    },
+    {
+      "id": "A08",
+      "title": "المشكلات التربوية",
+      "color": "#E3AD4B",
+      "order": 8
+    },
+    {
+      "id": "A09",
+      "title": "الأسئلة المشكلة",
+      "color": "#E8894A",
+      "order": 9
+    },
+    {
+      "id": "A10",
+      "title": "خلاصات وتطبيقات",
+      "color": "#FF9F95",
+      "order": 10
+    },
+    {
+      "id": "A11",
+      "title": "ملفات خاصة",
+      "color": "#E07394",
+      "order": 11
+    },
+    {
+      "id": "A12",
+      "title": "كيف أفهم؟ كيف أعقل؟",
+      "color": "#EBA1E0",
+      "order": 12
+    }
+  ],
+  "settings": {
+    "showConnectionsByDefault": false,
+    "lecturesVisibleAtZoom": 1.6
+  },
+  "layout": {
+    "mode": "garden",
+    "overrides": {}
+  }
+}
