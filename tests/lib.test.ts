@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { toArabicDigits } from "@/lib/digits";
-import { playerReport, resumeStart, watchedToEnd, youtubeId } from "@/lib/youtube";
+import { playerError, playerReport, resumeStart, watchedToEnd, youtubeId } from "@/lib/youtube";
 import { ar } from "@/i18n/ar";
 import { tokensToCssVars } from "@/design/tokens";
 
@@ -46,6 +46,16 @@ describe("embedded player reports", () => {
     expect(watchedToEnd({ time: 1800, duration: 3600 })).toBe(false);
     expect(watchedToEnd({ state: 1 })).toBe(false);
     expect(watchedToEnd({ time: 10, duration: 0 })).toBe(false);
+  });
+});
+
+describe("embedded player errors", () => {
+  it("reads YouTube's onError code and nothing else", () => {
+    expect(playerError('{"event":"onError","info":150}')).toBe(150);
+    expect(playerError({ event: "onError", info: 100 })).toBe(100);
+    expect(playerError('{"event":"onStateChange","info":0}')).toBeNull();
+    expect(playerError("not json")).toBeNull();
+    expect(playerError({ event: "onError" })).toBeNull();
   });
 });
 

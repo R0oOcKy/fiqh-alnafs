@@ -6,8 +6,12 @@ import { isTransparent } from "@/content/tree";
 import { ar } from "@/i18n/ar";
 import { toArabicDigits } from "@/lib/digits";
 import { countDownloadAll, countLectureAction, forgetLectureActions } from "@/lib/analytics";
-import { YOUTUBE_EMBED_ORIGIN, playerReport, resumeStart, watchedToEnd, youtubeEmbedUrl, youtubeId } from "@/lib/youtube";
-import { readJson, storageKeys, writeJson } from "@/lib/storage";
+import { PLAYER_ENDED, YOUTUBE_EMBED_ORIGIN, playerError, playerReport, resumeStart, watchedToEnd, youtubeEmbedUrl, youtubeId } from "@/lib/youtube";
+import hostedVideos from "@/content/hostedVideos.json";
+
+/** YouTube id → our own copy of the lecture in the cloud (scripts/host-videos.mjs) */
+const HOSTED_VIDEOS: Record<string, string> = hostedVideos;
+import { readJson, readText, storageKeys, writeJson, writeText } from "@/lib/storage";
 import { shouldAskEarlier, unfinishedBefore } from "@/progress/progress";
 import { connectionsOf, relatedByTag } from "@/connections/visible";
 import type { MapController } from "./MapApp";
@@ -23,6 +27,7 @@ import { BodyEditor } from "./editor/BodyEditor";
 import { PdfAttach } from "./editor/PdfAttach";
 import { attempt } from "./editor/EditorOverlays";
 import { courseCode } from "@/lib/course";
+import { extraDownloadsOf } from "@/content/extraDownloads";
 
 export function PageCard({ c, id, closing = false }: { c: MapController; id: string; closing?: boolean }) {
   const { map } = c;
@@ -162,8 +167,25 @@ export function typingIn(t: EventTarget | null): boolean {
  * picks up where the visitor stopped, and `onWatched` runs once when it
  * reaches its end. `onPlay` runs when the visitor presses play.
  */
-function Video({ url, onWatched, onPlay }: { url: string; onWatched?: () => void; onPlay?: () => void }) {
+function Video({ url, onWatched, onPlay, onDownload }: { url: string; onWatched?: () => void; onPlay?: () => void; onDownload?: () => void }) {
   const id = youtubeId(url);
+  // our own copy of the lecture, when there is one (owner, 2026-12-08): it plays from our cloud, YouTube stays the link
+  const own = id ? HOSTED_VIDEOS[id] : undefined;
+  // YouTube plays first and our copy is the backup (owner, 2026-12-14): the visitor may choose either (kept on this
+  // device), and when the chosen one fails or does not start, the other takes over by itself
+  const [source, setSource] = useState<"own" | "youtube">("youtube");
+  useEffect(() => {
+    if (readText(storageKeys.videoSource) === "own") setSource("own");
+  }, []);
+  const [failed, setFailed] = useState(false);
+  const [started, setStarted] = useState(false);
+  const useOwn = Boolean(own) && (source === "own") !== failed;
+  const choose = (next: "own" | "youtube") => {
+    setSource(next);
+    setFailed(false);
+    setStarted(false);
+    writeText(storageKeys.videoSource, next);
+  };
   const frame = useRef<HTMLIFrameElement>(null);
   const watched = useRef(onWatched);
   watched.current = onWatched;
@@ -173,16 +195,14 @@ function Video({ url, onWatched, onPlay }: { url: string; onWatched?: () => void
   // 2026-11-25: a black box sat there while the player loaded, and every lecture page fetched it)
   const [playing, setPlaying] = useState(false);
   const online = useOnline();
+  /** how far the player has played (either player reports here): the place is kept, the end ticks the lecture */
+  const track = useRef<(r: { state?: number; time?: number; duration?: number }) => void>(() => {});
   useEffect(() => {
     if (!id) return;
     let fired = false;
     let duration: number | undefined;
     let kept: number | null | undefined;
-    const onMessage = (e: MessageEvent) => {
-      if (e.origin !== YOUTUBE_EMBED_ORIGIN || e.source !== frame.current?.contentWindow) return;
-      const r = playerReport(e.data);
-      if (!r) return;
-      setHeard(true);
+    track.current = (r) => {
       if (r.duration) duration = r.duration;
       // where the visitor is, kept every few seconds; forgotten once the video is as good as finished
       const ended = watchedToEnd({ ...r, duration: r.duration ?? duration });
@@ -194,22 +214,35 @@ function Video({ url, onWatched, onPlay }: { url: string; onWatched?: () => void
         writeJson(storageKeys.videoAt, all);
         kept = at;
       }
-      if (!fired && watchedToEnd({ ...r, duration: r.duration ?? duration })) {
+      if (!fired && ended) {
         fired = true;
         watched.current?.();
       }
+    };
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== YOUTUBE_EMBED_ORIGIN || e.source !== frame.current?.contentWindow) return;
+      // YouTube cannot play it here (removed, not allowed to be embedded…): our copy takes over, when there is one
+      if (playerError(e.data) != null) {
+        setFailed(true);
+        return;
+      }
+      const r = playerReport(e.data);
+      if (!r) return;
+      setHeard(true);
+      track.current(r);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, [id]);
   // the player only reports once told someone is listening; it may not be ready at load, so say it again until it answers
   useEffect(() => {
-    if (!loaded || heard || !playing) return;
+    if (useOwn || !loaded || heard || !playing) return;
     const say = () => {
       const w = frame.current?.contentWindow;
       if (!w) return;
       w.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YOUTUBE_EMBED_ORIGIN);
       w.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onStateChange"], id: 1, channel: "widget" }), YOUTUBE_EMBED_ORIGIN);
+      w.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onError"], id: 1, channel: "widget" }), YOUTUBE_EMBED_ORIGIN);
     };
     say();
     const t = setInterval(say, 500);
@@ -218,9 +251,21 @@ function Video({ url, onWatched, onPlay }: { url: string; onWatched?: () => void
       clearInterval(t);
       clearTimeout(stop);
     };
-  }, [loaded, heard, playing]);
+  }, [useOwn, loaded, heard, playing]);
+  // the chosen player has 15 seconds to start (a slow or refused cloud, YouTube blocked on this network), else the
+  // other takes over; once it has fallen back it stays there, so the two never swap back and forth
+  useEffect(() => {
+    if (!own || failed || !playing || !online) return;
+    if (useOwn ? started : heard) return;
+    const t = setTimeout(() => setFailed(true), 15000);
+    return () => clearTimeout(t);
+  }, [own, failed, useOwn, playing, online, started, heard]);
   // read once, when the player opens: where this video was stopped last time
-  const startAt = useMemo(() => (playing && id ? resumeStart(readJson<Record<string, number>>(storageKeys.videoAt)?.[id]) : 0), [playing, id]);
+  // (read again when the player changes, so a switch picks up where the other player was)
+  const startAt = useMemo(
+    () => (playing && id ? resumeStart(readJson<Record<string, number>>(storageKeys.videoAt)?.[id]) : 0),
+    [playing, id, useOwn],
+  );
   if (!id) return null;
   const api = typeof window !== "undefined" ? `&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}` : "";
   return (
@@ -242,6 +287,22 @@ function Video({ url, onWatched, onPlay }: { url: string; onWatched?: () => void
               <Icon.Play />
             </span>
           </button>
+        ) : online && useOwn ? (
+          <video
+            src={own}
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+            poster={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+            onLoadedMetadata={(e) => {
+              setStarted(true);
+              if (startAt) e.currentTarget.currentTime = startAt;
+            }}
+            onError={() => setFailed(true)}
+            onTimeUpdate={(e) => track.current({ time: e.currentTarget.currentTime, duration: e.currentTarget.duration })}
+            onEnded={(e) => track.current({ state: PLAYER_ENDED, time: e.currentTarget.duration, duration: e.currentTarget.duration })}
+          />
         ) : online ? (
           <iframe
             ref={frame}
@@ -257,7 +318,31 @@ function Video({ url, onWatched, onPlay }: { url: string; onWatched?: () => void
           <p className="video__offline">{ar.videoOffline}</p>
         )}
       </div>
+      {failed && own ? (
+        <p className="video__note" role="status">
+          {source === "own" ? ar.videoFellBackToYoutube : ar.videoFellBackToSite}
+        </p>
+      ) : null}
       <div className="video__links">
+        {own ? (
+          <div className="seg video__source" role="group" aria-label={ar.videoSource}>
+            {(["youtube", "own"] as const).map((k) => {
+              const on = k === "own" ? useOwn : !useOwn;
+              return (
+                <button key={k} type="button" className={`seg__btn${on ? " seg__btn--on" : ""}`} aria-pressed={on} onClick={() => choose(k)}>
+                  {k === "own" ? ar.videoSourceOwn : ar.videoSourceYoutube}
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+        {own && online ? (
+          // the file in the cloud carries its download name (scripts/video-download-name.mjs), so it is saved, not opened
+          <a className="ytchip ytchip--line" href={own} download title={ar.downloadVideoTitle} onClick={() => onDownload?.()}>
+            <Icon.Download />
+            {ar.downloadVideo}
+          </a>
+        ) : null}
         <a className="ytchip" href={url} target="_blank" rel="noopener noreferrer">
           <Icon.Play />
           {ar.openOnYoutube}
@@ -509,22 +594,35 @@ function TopicBody({ c, n }: { c: MapController; n: PageNode }) {
 function DownloadAll({ c }: { c: MapController }) {
   const d = c.map.downloads;
   const kinds = (["notes", "slides"] as const).filter((k) => d?.[k]);
-  if (!d || !kinds.length) return null;
+  const extras = extraDownloadsOf(c.map.id);
+  if (!kinds.length && !extras.length) return null;
   return (
     <section className="section dlall">
       <h3>{ar.downloads.heading}</h3>
       <div className="dlall__row">
         {kinds.map((k) => (
-          <a key={k} className="pill dlall__btn" href={d[k]!.url} download title={ar.downloads.title(ar.downloads[k], d[k]!.files, d[k]!.bytes)} onClick={() => !c.editorBuild && countDownloadAll(c.map.id, k)}>
+          <a key={k} className="pill dlall__btn" href={d![k]!.url} download title={ar.downloads.title(ar.downloads[k], d![k]!.files, d![k]!.bytes)} onClick={() => !c.editorBuild && countDownloadAll(c.map.id, k)}>
             <Icon.Download />
             <span>{ar.downloads[k]}</span>
             <small>
-              {ar.downloads.filesCount(d[k]!.files)} · {ar.downloads.size(d[k]!.bytes)}
+              {ar.downloads.filesCount(d![k]!.files)} · {ar.downloads.size(d![k]!.bytes)}
             </small>
           </a>
         ))}
+        {extras.map((x) => {
+          const t = ar.downloads.extra[x.key];
+          return (
+            <a key={x.key} className="pill dlall__btn" href={x.href} download={x.saveAs} title={t?.title} onClick={() => !c.editorBuild && countDownloadAll(c.map.id, x.key)}>
+              <Icon.Download />
+              <span>{t?.label ?? x.key}</span>
+              <small>
+                {ar.downloads.pages(x.pages)} · {ar.downloads.size(x.bytes)}
+              </small>
+            </a>
+          );
+        })}
       </div>
-      <p className="dlall__hint">{ar.downloads.hint}</p>
+      {kinds.length > 0 && <p className="dlall__hint">{ar.downloads.hint}</p>}
     </section>
   );
 }
@@ -653,6 +751,7 @@ function LectureBody({ c, n }: { c: MapController; n: PageNode }) {
           url={n.video!}
           onWatched={c.showProgress ? () => !c.done.has(n.id) && finishLatest.current(true) : undefined}
           onPlay={c.editorBuild ? undefined : () => countLectureAction(n.id, "video")}
+          onDownload={c.editorBuild ? undefined : () => countLectureAction(n.id, "download")}
         />}
       {tab && tab !== "video" && pdfCount > 0 && <PdfViewer mapId={c.map.id} n={n} only={tab} />}
       {c.showProgress && (

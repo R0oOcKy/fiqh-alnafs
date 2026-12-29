@@ -1397,6 +1397,14 @@ button {
   height: 12px;
   fill: currentColor;
 }
+/* a line icon (download) in the same chip */
+.ytchip--line svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
 .pdfchip {
   display: inline-flex;
@@ -1465,7 +1473,8 @@ button {
   fill: currentColor;
   stroke: none;
 }
-.video iframe {
+.video iframe,
+.video video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1475,8 +1484,25 @@ button {
 
 .video__links {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 8px;
+}
+.video__source {
+  margin-inline-end: auto;
+  padding: 2px;
+}
+.video__source .seg__btn {
+  height: 24px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+.video__note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--color-muted);
 }
 
 .pager {
@@ -3908,4 +3934,128 @@ button.pdfchip:hover {
     top: calc(var(--layout-top-bar-height) + env(safe-area-inset-top, 0px) + 6px);
     z-index: 36;
   }
+}
+
+/* the index's two tabs: الفهرس and ملاحظاتي (every private note in one list; a visitor's suggestion, 2026-12-12) */
+.sidebar__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 12px 2px;
+}
+.sidebar__tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sidebar__tab:hover {
+  color: var(--color-text);
+}
+.sidebar__tab--on {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  background: var(--color-soft);
+}
+.sidebar__tab small {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.mynotes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mynotes--empty {
+  padding: 18px 20px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.mynotes--empty p {
+  margin: 0 0 8px;
+}
+.mynotes__search {
+  margin: 10px 12px 4px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-input);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+}
+.mynotes__list {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mynote {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.mynote:hover {
+  border-color: var(--color-gold);
+  background: var(--color-soft);
+}
+.mynote--active {
+  background: var(--color-active-row);
+}
+.mynote__where {
+  font-size: 11px;
+  color: var(--color-gold);
+}
+.mynote__title {
+  font-size: 13px;
+  font-weight: var(--font-weights-bold);
+}
+.mynote__text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  white-space: pre-line;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+.mynotes__none {
+  padding: 10px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+.mynotes__foot {
+  padding: 8px 12px 14px;
+  border-top: 1px solid var(--color-border);
+}
+.mynotes__foot small {
+  display: block;
+  padding: 2px 10px 0;
+  color: var(--color-muted);
+  font-size: 11px;
 }

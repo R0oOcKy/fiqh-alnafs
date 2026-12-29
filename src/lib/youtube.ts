@@ -51,6 +51,24 @@ export function playerReport(data: unknown): { state?: number; time?: number; du
   return null;
 }
 
+/**
+ * The embedded player's error, if the message is one: YouTube sends `onError` with a code when the video cannot
+ * play there (2 bad id, 5 player error, 100 removed or private, 101/150 not allowed to be embedded).
+ */
+export function playerError(data: unknown): number | null {
+  let msg: unknown = data;
+  if (typeof data === "string") {
+    try {
+      msg = JSON.parse(data);
+    } catch {
+      return null;
+    }
+  }
+  if (!msg || typeof msg !== "object") return null;
+  const { event, info } = msg as { event?: unknown; info?: unknown };
+  return event === "onError" && typeof info === "number" ? info : null;
+}
+
 /** a lecture counts as watched once it ends, or once all but its last few percent have played */
 export function watchedToEnd(r: { state?: number; time?: number; duration?: number }, share = 0.97): boolean {
   if (r.state === PLAYER_ENDED) return true;

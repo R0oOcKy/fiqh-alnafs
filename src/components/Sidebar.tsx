@@ -8,6 +8,8 @@ import { toArabicDigits } from "@/lib/digits";
 import type { MapController } from "./MapApp";
 import { Icon } from "./icons";
 import { courseCode } from "@/lib/course";
+import { extraDownloadsOf } from "@/content/extraDownloads";
+import { MyNotes, useSavedNotes } from "./MyNotes";
 
 export function Sidebar({ c }: { c: MapController }) {
   const { map } = c;
@@ -18,6 +20,9 @@ export function Sidebar({ c }: { c: MapController }) {
   const tops = road ? sections.flatMap((id) => map.nodes[id].children) : sections;
   // starts collapsed (owner's request): only the section names show until opened
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  // the second tab: every private note in one list
+  const [tab, setTab] = useState<"index" | "notes">("index");
+  const notes = useSavedNotes(map);
 
   const allWithChildren = useMemo(() => Object.values(map.nodes).filter((n) => n.children.length).map((n) => n.id), [map]);
 
@@ -96,35 +101,50 @@ export function Sidebar({ c }: { c: MapController }) {
 
   return (
     <aside className="sidebar" aria-label={ar.contents}>
-      <div className="sidebar__head">
-        <h2>{ar.contents}</h2>
-        <button type="button" className="iconbtn" aria-label={ar.expandAll} onClick={() => setExpanded(new Set(allWithChildren))}>
-          <Icon.ExpandAll />
+      <div className="sidebar__tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === "index"} className={`sidebar__tab${tab === "index" ? " sidebar__tab--on" : ""}`} onClick={() => setTab("index")}>
+          {ar.myNotes.tabIndex}
         </button>
-        <button type="button" className="iconbtn" aria-label={ar.collapseAll} onClick={() => setExpanded(new Set())}>
-          <Icon.CollapseAll />
+        <button type="button" role="tab" aria-selected={tab === "notes"} className={`sidebar__tab${tab === "notes" ? " sidebar__tab--on" : ""}`} onClick={() => setTab("notes")}>
+          {ar.myNotes.tab}
+          {notes.length > 0 && <small>{toArabicDigits(notes.length)}</small>}
         </button>
       </div>
-      <nav className="tree" aria-label={ar.contents}>
-        {rows}
-      </nav>
-      {(map.downloads?.notes || map.downloads?.slides) && (
-        <div className="sidebar__foot">
-          {/* the course's own page holds the «تحميل الكل» buttons and has no row in the index: this opens it there */}
-          <button
-            type="button"
-            className="sidebar__dl"
-            title={ar.downloads.openTitle}
-            onClick={() => {
-              c.openPage(map.rootId);
-              window.setTimeout(() => document.querySelector(".dlall")?.scrollIntoView({ block: "center", behavior: "smooth" }), 450);
-            }}
-          >
-            <Icon.Download />
-            {ar.downloads.open}
+      {tab === "notes" ? (
+        <MyNotes c={c} notes={notes} />
+      ) : (
+        <>
+        <div className="sidebar__head">
+          <h2>{ar.contents}</h2>
+          <button type="button" className="iconbtn" aria-label={ar.expandAll} onClick={() => setExpanded(new Set(allWithChildren))}>
+            <Icon.ExpandAll />
+          </button>
+          <button type="button" className="iconbtn" aria-label={ar.collapseAll} onClick={() => setExpanded(new Set())}>
+            <Icon.CollapseAll />
           </button>
         </div>
+        <nav className="tree" aria-label={ar.contents}>
+          {rows}
+        </nav>
+        {(map.downloads?.notes || map.downloads?.slides || extraDownloadsOf(map.id).length > 0) && (
+          <div className="sidebar__foot">
+            {/* the course's own page holds the «تحميل الكل» buttons and has no row in the index: this opens it there */}
+            <button
+              type="button"
+              className="sidebar__dl"
+              title={ar.downloads.openTitle}
+              onClick={() => {
+                c.openPage(map.rootId);
+                window.setTimeout(() => document.querySelector(".dlall")?.scrollIntoView({ block: "center", behavior: "smooth" }), 450);
+              }}
+            >
+              <Icon.Download />
+              {ar.downloads.open}
+            </button>
+          </div>
+        )}
+        </>
       )}
-</aside>
+    </aside>
   );
 }

@@ -10,9 +10,9 @@ It holds three courses by Dr. عبد الرحمن ذاكر الهاشمي, each 
 
 | Course | Lectures | Drawn as |
 |---|---|---|
-| فقه النفس | 187, and one is added most weeks | a double helix, read top to bottom |
-| ألف باء الزواج | 82 | a road, read right to left, ending at a house |
-| ألف باء التربية | 133 | a garden path through twelve beds |
+| فقه النفس | 189, and one is added most weeks | a double helix, read top to bottom |
+| ألف باء الزواج | 83 | a road, read right to left, ending at a house |
+| ألف باء التربية | 134 | a garden path through twelve beds |
 
 ![The فقه النفس map: a chalk double helix whose rungs are the topics](docs/images/map-helix.png)
 
@@ -101,4 +101,4 @@ The owner is not a developer. He described what he wanted to an AI planner (Clau
 
 ## Reuse
 
-The **code** is under the [MIT License](LICENSE): you may use, change and share it freely, keeping the copyright notice. The **course material** is not: everything under `content/`, the glossary in `public/glossary.json` and the screenshots in `docs/images/` belong to their authors, with all rights reserved. Ask the owner before reusing any of it.
+The **code** is under the [MIT License](LICENSE): you may use, change and share it freely, keeping the copyright notice. The **course material** is not: everything under `content/`, the glossary in `public/glossary.json`, the PDF in `public/files/` and the screenshots in `docs/images/` belong to their authors, with all rights reserved. Ask the owner before reusing any of it.

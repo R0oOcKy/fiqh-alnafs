@@ -108,13 +108,13 @@ describe("garden layout (SPEC §16.2)", () => {
     for (const [x] of pts) expect(x).toBeGreaterThanOrEqual(T.margin);
   });
 
-  it("keeps the K21–K24 names inside the area's frame on both sides of the path, wrapping that list to two lines", () => {
+  it("keeps the K21–K25 names inside the area's frame on both sides of the path, wrapping that list to two lines", () => {
     // without البيت والمُدخَلات (one node) every later node swaps sides
     for (const sections of [map.sections, map.sections.filter((s) => s.id !== "A03")]) {
       for (const narrow of [false, true]) {
         const L = run({ sections, unfolded: ["A12h"], narrow });
         const frame = L.sections.find((b) => b.sectionId === "A12")!.frame!;
-        const ids = ["K21", "K22", "K23", "K24"];
+        const ids = ["K21", "K22", "K23", "K24", "K25"];
         for (const id of ids) {
           const p = L.nodes[id];
           expect(p.label.x0).toBeGreaterThanOrEqual(frame.x0 + T.listPadding - 0.001);
@@ -122,7 +122,7 @@ describe("garden layout (SPEC §16.2)", () => {
           expect(p.wrap).toBe(true);
         }
         expect(L.nodes.K22.y - L.nodes.K21.y).toBe(T.phoneLectureStep);
-        expect(L.sections.find((b) => b.sectionId === "A12")!.frame!.y1).toBeCloseTo(L.nodes.K24.y + T.bottomPad, 3);
+        expect(L.sections.find((b) => b.sectionId === "A12")!.frame!.y1).toBeCloseTo(L.nodes.K25.y + T.bottomPad, 3);
       }
     }
     expect(run().nodes.A12h.side).toBe(-run({ sections: map.sections.filter((s) => s.id !== "A03") }).nodes.A12h.side);

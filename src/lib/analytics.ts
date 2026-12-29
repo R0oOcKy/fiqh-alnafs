@@ -1,7 +1,7 @@
 import { pageview } from "@vercel/analytics";
 
-/** what a visitor does inside an opened lecture: starts its video, or shows التفريغ or الشرائح */
-export type LectureAction = "video" | "notes" | "slides";
+/** what a visitor does inside an opened lecture: starts its video, shows التفريغ or الشرائح, or downloads the video */
+export type LectureAction = "video" | "notes" | "slides" | "download";
 
 /** the actions already counted in the lectures that are open now (`L057/video`) */
 const counted = new Set<string>();
@@ -29,7 +29,7 @@ export function countLectureView(id: string): void {
  * Counts one click on «كل التفريغات» / «كل الشرائح» (owner, 2026-11-29) as a page view named
  * `/download/fiqh-nafs/notes`. It says the download was asked for, not that it finished.
  */
-export function countDownloadAll(map: string, kind: "notes" | "slides"): void {
+export function countDownloadAll(map: string, kind: string): void {
   ready();
   pageview({ route: `/download/[map]/${kind}`, path: `/download/${map}/${kind}` });
 }

@@ -144,6 +144,16 @@ export const ar = {
   of: "من",
   youtube: "يوتيوب",
   openOnYoutube: "فتح على يوتيوب",
+  /** the switch under a lecture video that has our own copy: play it from the site or from YouTube */
+  videoSource: "مصدر الفيديو",
+  videoSourceOwn: "MP4",
+  videoSourceYoutube: "يوتيوب",
+  /** shown when the chosen player could not play the lecture and the other one took over by itself */
+  videoFellBackToYoutube: "تعذّر تشغيل ملف MP4، فشُغّل من يوتيوب.",
+  videoFellBackToSite: "تعذّر تشغيل الفيديو من يوتيوب، فشُغّل ملف MP4.",
+  /** the link under a lecture video that has our own copy: saves the whole lecture as an MP4 file */
+  downloadVideo: "تنزيل الفيديو",
+  downloadVideoTitle: "حفظ المجلس كاملًا ملفَّ MP4 (الملف كبير)",
   prevLecture: "المجلس السابق",
   nextLecture: "المجلس التالي",
   notesAndSlides: "التفريغ + شرائح",
@@ -200,6 +210,17 @@ export const ar = {
   visitorNotesPlaceholder: "اكتب ما تريد تذكّره عن هذه الصفحة…",
   visitorNotesUnavailable: "لا يمكن حفظ الملاحظات في هذا المتصفح",
   saved: "حُفظ",
+  // the index's second tab: every private note in one list (a visitor's suggestion, 2026-12-12)
+  myNotes: {
+    tabIndex: "الفهرس",
+    tab: "ملاحظاتي",
+    empty: "لم تكتب ملاحظات بعد. اكتب ملاحظتك في أسفل صفحة أي مجلس أو موضوع، وستجدها مجموعة هنا.",
+    search: "ابحث في ملاحظاتي",
+    noMatch: "لا ملاحظة فيها هذه الكلمة",
+    openTitle: "افتح الصفحة عند هذه الملاحظة",
+    copyAll: "نسخ كل الملاحظات",
+    copied: "نُسخت",
+  },
   // Phase 3 — Editor
   editMode: "تحرير",
   viewMode: "عرض",
@@ -322,6 +343,11 @@ export const ar = {
     notes: "كل التفريغات",
     slides: "كل الشرائح",
     hint: "ملف مضغوط واحد (ZIP) فيه كل ما رُفع من الملفات حتى الآن.",
+    /** the files of EXTRA_DOWNLOADS, by key */
+    extra: {
+      mujam: { label: "معجم فقه النفس", title: "نصوص القرآن والسنة وآثار خير القرون ومن بعدهم، مرتّبة بترتيب المجالس، وفي أوله فهرس" },
+    } as Record<string, { label: string; title: string }>,
+    pages: (n: number): string => `${toArabicDigits(n)} صفحة`,
     filesCount: (n: number): string => {
       if (n === 1) return "ملف واحد";
       if (n === 2) return "ملفان";

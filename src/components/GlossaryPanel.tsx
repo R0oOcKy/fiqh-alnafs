@@ -36,9 +36,18 @@ function loadGlossary(): Promise<GlossaryData> {
 type Tab = "guide" | "index" | "topics" | "edit";
 
 /** «quoted words» and ﴿verses﴾ stand out from the sentence around them */
+/** `**…**` = the owner's highlighted lead (the term's meaning), bold like a quote but without «» */
+function plain(text: string): string {
+  return text.replace(/\*\*([^*]+)\*\*/g, "$1");
+}
+
 function rich(text: string): ReactNode[] {
-  return text.split(/(«[^»]*»|﴿[^﴾]*﴾)/g).map((part, i) =>
-    part.startsWith("«") ? (
+  return text.split(/(\*\*[^*]+\*\*|«[^»]*»|﴿[^﴾]*﴾)/g).map((part, i) =>
+    part.startsWith("**") ? (
+      <span key={i} className="gloss__quote">
+        {part.slice(2, -2)}
+      </span>
+    ) : part.startsWith("«") ? (
       <span key={i} className="gloss__quote">
         {part}
       </span>
@@ -176,7 +185,7 @@ export function GlossaryPanel({ onClose, alone = false, editor = false }: { onCl
   const resultRow = (t: GlossaryTerm) => (
     <button key={t.id} type="button" className="gloss__row" onClick={() => open(t.id)}>
       <span className="gloss__rowterm">{t.term}</span>
-      <span className="gloss__rowdef">{t.def}</span>
+      <span className="gloss__rowdef">{plain(t.def)}</span>
     </button>
   );
 

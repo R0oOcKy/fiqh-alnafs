@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ar } from "@/i18n/ar";
 import { readText, storageKeys, writeText } from "@/lib/storage";
+import { NOTES_CHANGED } from "./MyNotes";
 
 /**
  * Private notes per page (SPEC §7.5): localStorage only, never sent anywhere.
@@ -25,6 +26,7 @@ export function VisitorNotes({ mapId, pageId }: { mapId: string; pageId: string 
     timer.current = setTimeout(() => {
       const ok = value.trim() ? writeText(key, value) : removeKey(key);
       setStatus(ok ? "saved" : "error");
+      window.dispatchEvent(new Event(NOTES_CHANGED));
     }, 400);
   };
 

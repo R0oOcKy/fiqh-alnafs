@@ -51,6 +51,8 @@ export const storageKeys = {
   feedbackSent: "cmm:feedback-sent",
   /** where each video was stopped: { [youtube id]: seconds }, on this device only */
   videoAt: "cmm:video-at",
+  /** where lecture videos play from on this device: "youtube" (the default) or "own" (our cloud copy) */
+  videoSource: "cmm:video-source",
 };
 
 /** sessionStorage, same guards: what lasts for this visit only (the view, the draw-in). */
